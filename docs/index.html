@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lokalis — Gestion locative</title>
+    <meta
+      name="description"
+      content="Lokalis : application de gestion locative pour chambres, studios, appartements et maisons. Biens, locataires, baux, signature électronique, loyers."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #faf7f1;
+        --ink: #1b2a2e;
+        --green: #17453c;
+        --green-soft: #2a6b5c;
+        --amber: #f0a020;
+        --muted: #5f6f72;
+        --line: #e6dfd2;
+        --card: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 {
+        font-family: Fraunces, Georgia, serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin: 0;
+      }
+      a { color: var(--green-soft); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+      /* ── Header ── */
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(250, 247, 241, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; height: 68px;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 10px;
+        font-family: Fraunces, Georgia, serif;
+        font-size: 1.35rem; font-weight: 700; color: var(--green);
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 34px; height: 34px; border-radius: 10px;
+        background: var(--green); color: var(--amber);
+        display: grid; place-items: center;
+        font-size: 1.05rem; font-weight: 700;
+      }
+      .nav-links { display: flex; gap: 22px; align-items: center; }
+      .nav-links a {
+        color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+      }
+      .nav-links a:hover { color: var(--green); }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 11px 20px; border-radius: 999px;
+        font-size: 0.92rem; font-weight: 600; text-decoration: none;
+        border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary { background: var(--green); color: #fff; box-shadow: 0 6px 18px rgba(23,69,60,.18); }
+      .btn-ghost { border-color: var(--line); color: var(--green); background: #fff; }
+
+      /* ── Hero ── */
+      .hero { padding: 76px 0 56px; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: #fff; border: 1px solid var(--line);
+        color: var(--green-soft); font-size: 0.78rem; font-weight: 600;
+        letter-spacing: .06em; text-transform: uppercase;
+        padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
+      }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+      .hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); max-width: 20ch; }
+      .hero h1 em { font-style: normal; color: var(--green-soft); }
+      .hero p.lead {
+        font-size: 1.12rem; color: var(--muted); max-width: 60ch; margin: 22px 0 30px;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* ── Notice ── */
+      .notice {
+        margin: 44px 0 0; padding: 20px 22px;
+        background: #fff8e8; border: 1px solid #f2dfae;
+        border-left: 4px solid var(--amber); border-radius: 12px;
+        font-size: 0.94rem; color: #6b4d10;
+      }
+      .notice strong { color: #4a3406; }
+
+      /* ── Sections ── */
+      section { padding: 56px 0; }
+      .section-head { margin-bottom: 34px; }
+      .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); }
+      .section-head p { color: var(--muted); margin: 10px 0 0; max-width: 62ch; }
+
+      .grid { display: grid; gap: 18px; }
+      .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+      .card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 16px; padding: 24px;
+      }
+      .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+      .card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
+      .card li { margin-bottom: 6px; }
+      .icon {
+        width: 40px; height: 40px; border-radius: 11px;
+        background: #eef4f1; color: var(--green);
+        display: grid; place-items: center; margin-bottom: 14px;
+        font-size: 1.15rem;
+      }
+
+      /* ── Screenshots ── */
+      .shots { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      figure {
+        margin: 0; background: #fff; border: 1px solid var(--line);
+        border-radius: 14px; overflow: hidden;
+      }
+      figure img { display: block; width: 100%; height: auto; }
+      figcaption {
+        padding: 12px 16px; font-size: 0.85rem; color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+
+      /* ── Limits ── */
+      .limits { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+      .limits ul { margin: 0; padding-left: 20px; color: var(--muted); }
+      .limits li { margin-bottom: 12px; }
+      .limits li strong { color: var(--ink); }
+
+      /* ── Deploy ── */
+      pre {
+        background: #12211f; color: #d8e8e2; padding: 18px 20px;
+        border-radius: 12px; overflow-x: auto; font-size: 0.85rem;
+        line-height: 1.6; margin: 16px 0 0;
+      }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+      /* ── Footer ── */
+      footer {
+        border-top: 1px solid var(--line); padding: 34px 0 46px;
+        color: var(--muted); font-size: 0.88rem;
+      }
+      .foot { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+
+      @media (max-width: 720px) {
+        .nav-links { display: none; }
+        .hero { padding: 52px 0 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top">
+          <span class="brand-mark">L</span> Lokalis
+        </a>
+        <nav class="nav-links">
+          <a href="#fonctionnalites">Fonctionnalités</a>
+          <a href="#apercu">Aperçu</a>
+          <a href="#limites">Limites</a>
+          <a href="#deploiement">Déploiement</a>
+        </nav>
+        <a class="btn btn-primary" href="https://github.com/XWrld9/lokalis">Voir le code</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap hero">
+        <span class="eyebrow"><span class="dot"></span> Application de gestion locative</span>
+        <h1>Tout votre patrimoine locatif, <em>géré en ligne</em>.</h1>
+        <p class="lead">
+          Lokalis réunit dans une seule application la gestion des chambres, studios,
+          appartements et maisons : photos, descriptions, locataires, baux, signature
+          électronique des documents et suivi des loyers. Deux espaces distincts —
+          bailleur et locataire — avec une interface entièrement en français.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/XWrld9/lokalis">Dépôt GitHub</a>
+          <a class="btn btn-ghost" href="#fonctionnalites">Découvrir les fonctionnalités</a>
+        </div>
+
+        <div class="notice">
+          <strong>Cette page est une vitrine statique.</strong> GitHub Pages ne sert que des
+          fichiers HTML, CSS et JavaScript : il ne peut pas exécuter le serveur Node ni la
+          base PostgreSQL dont Lokalis a besoin pour l'authentification, les biens, les baux
+          et les paiements. L'application fonctionnelle se déploie via le bouton
+          <em>Publier</em> de la plateforme Teamily, ou avec le <code>docker-compose.yml</code>
+          fourni dans le dépôt. Voir la section <a href="#deploiement">Déploiement</a>.
+        </div>
+      </div>
+
+      <section id="fonctionnalites">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Ce que l'application fait</h2>
+            <p>
+              Un outil complet, pensé pour le quotidien d'un bailleur et la simplicité
+              d'un locataire.
+            </p>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="icon">🏠</div>
+              <h3>Gestion des biens</h3>
+              <p>Chambres, studios, appartements et maisons.</p>
+              <ul>
+                <li>Photos multiples (chambre, douche, salon…)</li>
+                <li>Description, loyer, charges, caution</li>
+                <li>Disponibilité et statut : brouillon, publié, loué</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="icon">🔍</div>
+              <h3>Catalogue public</h3>
+              <p>Les locataires trouvent leur logement sans compte.</p>
+              <ul>
+                <li>Filtres par type, ville et budget</li>
+                <li>Fiche détaillée avec galerie photos</li>
+                <li>Avis notés de 1 à 5 étoiles</li>
+                <li>Formulaire de demande de location</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="icon">👥</div>
+              <h3>Locataires &amp; baux</h3>
+              <p>Fiches complètes et contrats structurés.</p>
+              <ul>
+                <li>Contact, pièce d'identité, profession</li>
+                <li>Contact d'urgence</li>
+                <li>Baux : dates, loyer, jour de paiement, statut</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="icon">✍️</div>
+              <h3>Documents &amp; signature</h3>
+              <p>Bail, état des lieux, règlement, pièce d'identité.</p>
+              <ul>
+                <li>Signature en ligne : nom + tracé manuscrit</li>
+                <li>Horodatage de chaque signature</li>
+                <li>Suivi des documents signés et en attente</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="icon">💳</div>
+              <h3>Paiements &amp; loyers</h3>
+              <p>Suivi clair des échéances mensuelles.</p>
+              <ul>
+                <li>Génération des loyers du mois</li>
+                <li>Statut : attendu, payé, retard, partiel</li>
+                <li>Méthode de paiement enregistrée</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="icon">📊</div>
+              <h3>Tableaux de bord</h3>
+              <p>Une vue d'ensemble pour chaque rôle.</p>
+              <ul>
+                <li>Bailleur : revenus, occupation, retards</li>
+                <li>Locataire : logement, prochain loyer, documents</li>
+                <li>Demandes de location et maintenance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="apercu">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Aperçu de l'interface</h2>
+            <p>
+              Vert profond et ambre sur fond crème, titres serif, cartes photo grand
+              format — avec un mode sombre.
+            </p>
+          </div>
+
+          <div class="shots">
+            <figure>
+              <img src="img/biens.png" alt="Catalogue public des biens avec filtres" loading="lazy" />
+              <figcaption>Catalogue public — recherche et filtres</figcaption>
+            </figure>
+            <figure>
+              <img src="img/dashboard.png" alt="Tableau de bord du bailleur" loading="lazy" />
+              <figcaption>Tableau de bord bailleur</figcaption>
+            </figure>
+            <figure>
+              <img src="img/biens-bailleur.png" alt="Gestion des biens côté bailleur" loading="lazy" />
+              <figcaption>Gestion des biens</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bail-signe.png" alt="Bail signé électroniquement par le locataire" loading="lazy" />
+              <figcaption>Bail signé en ligne par le locataire</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="limites">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Limites assumées</h2>
+            <p>Ce que l'application ne fait pas — et pourquoi c'est affiché dans l'app.</p>
+          </div>
+
+          <div class="limits">
+            <ul>
+              <li>
+                <strong>Aucun encaissement réel en ligne.</strong> Les loyers sont
+                <em>suivis</em> et marqués « payé » par le bailleur ; aucun débit n'est
+                effectué. Un paiement réel demanderait un prestataire (Mobile Money,
+                Stripe) et ses clés API.
+              </li>
+              <li>
+                <strong>Signature électronique simple.</strong> Nom + tracé manuscrit,
+                horodaté. Elle n'a pas de valeur certifiée. Pour une valeur juridique
+                forte, il faut un prestataire de signature qualifié.
+              </li>
+              <li>
+                <strong>Aucun email ni SMS automatique.</strong> Les échanges entre
+                bailleur et locataire se font dans l'application.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="deploiement">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Déployer l'application</h2>
+            <p>
+              Le dépôt contient tout le code source, les migrations de base de données
+              et une configuration Docker prête à l'emploi.
+            </p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>1. Plateforme Teamily</h3>
+              <p>
+                L'application tourne déjà dans l'environnement Teamily. Pour la rendre
+                publique, ouvrez l'aperçu et cliquez sur <strong>Publier</strong> :
+                la plateforme provisionne une base de production, construit le
+                conteneur et sert l'app sur une URL publique.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>2. Docker, en auto-hébergement</h3>
+              <p>Le <code>docker-compose.yml</code> du dépôt lance l'app et PostgreSQL.</p>
+              <pre><code>git clone https://github.com/XWrld9/lokalis.git
+cd lokalis
+echo "JWT_SECRET=$(openssl rand -base64 48)" &gt; .env
+docker compose up -d --build</code></pre>
+            </div>
+
+            <div class="card">
+              <h3>3. Hébergeur Node</h3>
+              <p>
+                Railway, Render, Fly.io ou un VPS : connectez le dépôt, puis
+                <code>pnpm install &amp;&amp; pnpm build</code> pour le build et
+                <code>pnpm start</code> pour le démarrage. Ajoutez
+                <code>DATABASE_URL</code> et <code>JWT_SECRET</code> dans les variables
+                d'environnement, puis lancez <code>pnpm db:migrate</code> une fois.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Pourquoi pas GitHub Pages ?</h3>
+              <p>
+                Pages ne sert que du statique. Lokalis est une application full-stack
+                (React + tRPC + PostgreSQL) : sans serveur Node et sans base, il n'y a
+                ni connexion, ni biens, ni baux. Le dépôt GitHub sert donc de
+                <strong>code source</strong>, pas d'hébergement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>Lokalis — gestion locative. React · tRPC · PostgreSQL.</span>
+        <a href="https://github.com/XWrld9/lokalis">github.com/XWrld9/lokalis</a>
+      </div>
+    </footer>
+  </body>
+</html>
