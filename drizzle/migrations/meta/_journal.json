@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796189386046,
+      "tag": "0000_chief_abomination",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796189555161,
+      "tag": "0001_silly_hydra",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796189900427,
+      "tag": "0002_wise_triathlon",
+      "breakpoints": true
+    }
+  ]
+}
