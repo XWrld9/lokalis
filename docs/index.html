@@ -45,6 +45,31 @@
       a { color: var(--green-soft); }
       .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
+      /* ── Bandeau de statut ── */
+      .statusbar {
+        background: var(--green);
+        color: #eaf3ef;
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+      .statusbar-in {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 24px; flex-wrap: wrap;
+      }
+      .statusbar-tag {
+        background: var(--amber); color: #2a1c00;
+        font-weight: 700; font-size: 0.72rem; letter-spacing: 0.06em;
+        text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .statusbar-text { flex: 1 1 320px; color: #cfe2da; }
+      .statusbar-text strong { color: #fff; }
+      .statusbar-link {
+        color: var(--amber); font-weight: 600; text-decoration: none;
+        white-space: nowrap; flex-shrink: 0;
+      }
+      .statusbar-link:hover { text-decoration: underline; }
+
       /* ── Header ── */
       header {
         position: sticky; top: 0; z-index: 20;
@@ -175,6 +200,18 @@
     </style>
   </head>
   <body>
+    <div class="statusbar">
+      <div class="wrap statusbar-in">
+        <span class="statusbar-tag">Vitrine</span>
+        <span class="statusbar-text">
+          Cette page présente Lokalis. <strong>L'application elle-même</strong> (connexion,
+          biens, baux, signatures, loyers) a besoin d'un serveur Node et d'une base
+          PostgreSQL — elle ne peut pas tourner sur GitHub Pages.
+        </span>
+        <a class="statusbar-link" href="#deploiement">Comment l'ouvrir →</a>
+      </div>
+    </div>
+
     <header>
       <div class="wrap nav">
         <a class="brand" href="#top">
